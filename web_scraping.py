@@ -1,6 +1,12 @@
 import requests
 from bs4 import BeautifulSoup as bs
 import csv
+from pathlib import Path
+
+desktop = Path.home() / "OneDrive" / "Desktop"
+desktop.mkdir(parents=True, exist_ok=True)
+
+file_path = desktop / "match_info.csv"
 
 y = input("Enter match's date in format (mm/dd/yyyy): ")
 page = requests.get(f"https://www.yallakora.com/match-center?date={y}#days")
@@ -32,7 +38,7 @@ def main(page):
                     
     key = x[0].keys()
 
-    with open("C:/Users/besho/OneDrive/Desktop/match_info.csv", 'w', newline='', encoding='utf-8-sig') as outfile: # change me 
+    with open(file_path, 'w', newline='', encoding='utf-8-sig') as outfile:
         dict = csv.DictWriter(outfile, key)
         dict.writeheader()
         dict.writerows(x)
